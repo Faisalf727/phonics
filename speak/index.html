@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العب وانطق</title>
+<style>
+:root{--bg:#FBF3E6;--ink:#3B2414;--red:#BC4B51;--apr:#F4A259;--sage:#5B8E7D}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{text-align:center;color:var(--red);margin:8px 0 4px;font-size:24px}
+.card{background:#fff;border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 4px 14px rgba(59,36,20,.12);text-align:center}
+.dots{display:flex;gap:5px;justify-content:center;margin:10px 0}.dots i{width:14px;height:14px;border-radius:50%;background:#e2d6c4}
+.pw{width:200px;height:200px;margin:0 auto 8px;border-radius:20px;overflow:hidden;background:#f4ead9;display:flex;align-items:center;justify-content:center;font-size:90px}
+.pw img{width:100%;height:100%;object-fit:cover}
+.w{font-size:40px;font-weight:800;direction:ltr;margin:6px 0}.sp{direction:ltr;color:#8a7a68;font-size:14px;letter-spacing:2px}
+.ar{font-size:22px;color:var(--red);margin:8px 0}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:16px;padding:12px 18px;font-size:17px;font-weight:700}
+.b1{background:var(--red);color:#fff;width:100%;margin:12px 0;font-size:20px;padding:15px}.b2{background:#fff;color:var(--red);border:2px solid var(--red);margin:4px}
+.st{min-height:44px;font-size:15px;color:#8a7a68;margin:4px 0}
+.err{background:#fde4e4;color:#a02a2a;border-radius:14px;padding:12px;margin:12px 0}
+.row{direction:ltr;text-align:left;padding:3px 10px}
+</style></head><body><main>
+<h1>🎤 العب وانطق: رياضات العالم</h1>
+<div id="app"><div class="card">جارٍ التحميل...</div></div>
+</main>
+<script>
+const EXEC='https://script.google.com/macros/s/AKfycbzsTKwDljk0yxB9c6nk8ezzdghoimdILVkFj6b9FGhJxJtU_cYgAag2nWD5fQt0IvGkew/exec';
+const CODE=(new URLSearchParams(location.search).get('s')||'').replace(/[^a-zA-Z0-9]/g,'');
+const $=s=>document.querySelector(s), A=$('#app');
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const rnd=()=>Math.random()-0.5;
+let D=null,G=null,AU=null;
+async function api(q){const r=await fetch(EXEC+'?'+q);return r.json();}
+function say(w){
+  try{speechSynthesis.cancel();if(AU)AU.pause();}catch(e){}
+  const a=D&&D.a&&D.a[w.toLowerCase()];
+  if(a){try{AU=new Audio(a);AU.play().catch(()=>tts(w));return;}catch(e){}}
+  tts(w);
+}
+function tts(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u);}catch(e){}}
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z ]/g,'').replace(/ +/g,' ').trim();}
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++)m[i]=[i];for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length];}
+function match(w,alts){const t=norm(w),ts=t.replace(/ /g,''),tol=ts.length>=7?2:(ts.length>=4?1:0);
+  return alts.some(a=>{const x=norm(a);if(!x)return false;if((' '+x+' ').indexOf(' '+t+' ')>=0)return true;const xs=x.replace(/ /g,'');if(xs.indexOf(ts)>=0)return true;if(lev(xs,ts)<=tol)return true;return x.split(' ').some(p=>p.length>=3&&lev(p,ts)<=tol);});}
+function beep(ok){try{const C=new(window.AudioContext||window.webkitAudioContext)(),t=C.currentTime;(ok?[[660,0],[880,.12]]:[[220,0],[160,.14]]).forEach(p=>{const o=C.createOscillator(),g=C.createGain();o.frequency.value=p[0];o.connect(g);g.connect(C.destination);g.gain.setValueAtTime(.15,t+p[1]);g.gain.exponentialRampToValueAtTime(.001,t+p[1]+.18);o.start(t+p[1]);o.stop(t+p[1]+.2);});}catch(e){}}
+async function init(){
+  if(!CODE){A.innerHTML='';A.append(el('div','err','افتح اللعبة من رابط الطالب الخاص بك.'));return;}
+  try{
+    D=await api('api=sp&s='+encodeURIComponent(CODE));
+    if(D.error)throw new Error(D.error);
+    start();
+  }catch(e){A.innerHTML='';A.append(el('div','err','تعذّر التحميل: '+(e&&e.message||e)));}
+}
+function start(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  G={list:D.list.slice().sort(rnd),i:0,ok:0,res:[],att:0,sr:!!SR,lock:false};step();
+}
+function st(m,c){const s=$('#st');if(s){s.textContent=m;s.style.color=c||'#8a7a68';}}
+function step(){
+  A.innerHTML='';G.att=0;G.lock=false;
+  const dots=el('div','dots');G.list.forEach((x,n)=>{const d=el('i');d.style.background=n<G.i?(G.res[n]&&G.res[n].ok?'#5B8E7D':'#F4A259'):(n===G.i?'#BC4B51':'#e2d6c4');dots.append(d);});A.append(dots);
+  const w=G.list[G.i][0],ar=G.list[G.i][1],x=(D.words||{})[w.toLowerCase()]||{};
+  const c=el('div','card'),pw=el('div','pw');
+  if(x.img){const im=new Image();im.src=x.img;im.alt='';im.onerror=()=>{pw.textContent=x.e||'❓'};pw.append(im);}else pw.textContent=x.e||'❓';
+  c.append(pw,el('div','w',w));const sp=el('div','sp',w.toUpperCase().split('').join(' - '));c.append(sp,el('div','ar',ar));
+  const lb=el('button','b2','🔊 استمع');lb.onclick=()=>say(w);c.append(lb);
+  const mic=el('button','b1',G.sr?'🎤 دورك! انطق الكلمة':'✅ نطقتها');mic.id='mic';mic.onclick=G.sr?listen:()=>pass('self');c.append(mic);
+  const s=el('div','st',G.sr?'استمع أولًا ثم اضغط وانطق':'انطق الكلمة بصوتك ثم اضغط «نطقتها»');s.id='st';c.append(s);
+  const sk=el('button','b2','تخطّي');sk.onclick=()=>next(false,'self');c.append(sk);
+  A.append(c);setTimeout(()=>say(w),250);
+}
+function listen(){
+  if(G.lock)return;const w=G.list[G.i][0],SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  try{speechSynthesis.cancel();if(AU)AU.pause();}catch(e){}
+  let r;try{r=new SR();}catch(e){noMic('init');return;}
+  r.lang='en-US';r.interimResults=false;r.maxAlternatives=5;r.continuous=false;
+  G.lock=true;let got=false;st('🎤 أسمعك... قل: '+w,'#BC4B51');
+  r.onresult=ev=>{got=true;const alts=[];for(let n=0;n<ev.results.length;n++)for(let k=0;k<ev.results[n].length;k++)alts.push(ev.results[n][k].transcript);G.lock=false;result(match(w,alts),alts);};
+  r.onerror=ev=>{got=true;G.lock=false;const e=ev&&ev.error;if(e==='no-speech'||e==='aborted')st('ما سمعتك، اضغط وانطق بصوت أعلى','#BC4B51');else noMic(e||'error');};
+  r.onend=()=>{if(!got&&G.lock){G.lock=false;st('ما سمعتك، حاول مرة أخرى','#BC4B51');}};
+  try{r.start();}catch(e){G.lock=false;noMic((e&&e.name)||'start');}
+}
+function noMic(why){G.sr=false;G.lock=false;const m=$('#mic');if(m){m.textContent='✅ نطقتها';m.onclick=()=>pass('self');}st('الميكروفون غير متاح ('+why+'). انطق الكلمة بصوتك ثم اضغط «نطقتها»','#BC4B51');}
+function pass(m){G.att++;next(true,m);}
+function result(ok,alts){G.att++;const w=G.list[G.i][0];
+  if(ok){beep(true);st('🌟 ممتاز! سمعتك تقول: '+(alts[0]||w),'#5B8E7D');next(true,'mic');}
+  else if(G.att>=3){st('👍 لا بأس، كرّرها معي: '+w,'#F4A259');setTimeout(()=>say(w),300);next(false,'mic');}
+  else{beep(false);st('🔁 قريب! سمعتك: «'+(alts[0]||'؟')+'». استمع ثم حاول مرة أخرى ('+G.att+'/3)','#BC4B51');setTimeout(()=>say(w),400);}
+}
+function next(ok,m){if(G.lock&&m==='self')return;G.res[G.i]={w:G.list[G.i][0],ok:ok,att:G.att,m:m};if(ok)G.ok++;G.lock=true;
+  setTimeout(()=>{G.i++;if(G.i>=G.list.length)end();else step();},ok?1300:1800);}
+async function end(){
+  A.innerHTML='';const n=G.list.length,f=G.ok/n,s=f>=.9?3:(f>=.7?2:(f>=.4?1:0));
+  const c=el('div','card');const stz=el('div','','⭐'.repeat(s)+'☆'.repeat(3-s));stz.style.fontSize='42px';c.append(stz,el('h2','','أحسنت! نطقت '+G.ok+' من '+n+' كلمات بشكل صحيح'));
+  G.res.forEach(r=>c.append(el('div','row',(r.ok?'✅ ':'🔁 ')+r.w)));
+  const b=el('button','b1','العب مرة أخرى');b.onclick=start;c.append(b);A.append(c);beep(true);
+  try{await api('api=sps&s='+encodeURIComponent(CODE)+'&d='+encodeURIComponent(JSON.stringify(G.res)));}catch(e){}
+}
+init();
+</script></body></html>
