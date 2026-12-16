@@ -19,12 +19,13 @@ button{font-family:inherit;cursor:pointer;border:0;border-radius:16px;padding:12
 .err{background:#fde4e4;color:#a02a2a;border-radius:14px;padding:12px;margin:12px 0}
 .row{direction:ltr;text-align:left;padding:3px 10px}
 </style></head><body><main>
-<h1>🎤 العب وانطق: رياضات العالم</h1>
+<h1 id="ttl">🎤 العب وانطق</h1>
 <div id="app"><div class="card">جارٍ التحميل...</div></div>
 </main>
 <script>
 const EXEC='https://script.google.com/macros/s/AKfycbzsTKwDljk0yxB9c6nk8ezzdghoimdILVkFj6b9FGhJxJtU_cYgAag2nWD5fQt0IvGkew/exec';
 const CODE=(new URLSearchParams(location.search).get('s')||'').replace(/[^a-zA-Z0-9]/g,'');
+const UNIT=(new URLSearchParams(location.search).get('u')||'').replace(/[^0-9]/g,'');
 const $=s=>document.querySelector(s), A=$('#app');
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const rnd=()=>Math.random()-0.5;
@@ -45,14 +46,15 @@ function beep(ok){try{const C=new(window.AudioContext||window.webkitAudioContext
 async function init(){
   if(!CODE){A.innerHTML='';A.append(el('div','err','افتح اللعبة من رابط الطالب الخاص بك.'));return;}
   try{
-    D=await api('api=sp&s='+encodeURIComponent(CODE));
+    D=await api('api=sp&s='+encodeURIComponent(CODE)+'&u='+UNIT);
     if(D.error)throw new Error(D.error);
+    if(UNIT){const t=$('#ttl');if(t)t.textContent='🎤 العب وانطق: الوحدة '+UNIT;}
     start();
   }catch(e){A.innerHTML='';A.append(el('div','err','تعذّر التحميل: '+(e&&e.message||e)));}
 }
 function start(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  G={list:D.list.slice().sort(rnd),i:0,ok:0,res:[],att:0,sr:!!SR,lock:false};step();
+  G={list:D.list.slice().sort(rnd).slice(0,10),i:0,ok:0,res:[],att:0,sr:!!SR,lock:false};step();
 }
 function st(m,c){const s=$('#st');if(s){s.textContent=m;s.style.color=c||'#8a7a68';}}
 function step(){
@@ -93,7 +95,7 @@ async function end(){
   const c=el('div','card');const stz=el('div','','⭐'.repeat(s)+'☆'.repeat(3-s));stz.style.fontSize='42px';c.append(stz,el('h2','','أحسنت! نطقت '+G.ok+' من '+n+' كلمات بشكل صحيح'));
   G.res.forEach(r=>c.append(el('div','row',(r.ok?'✅ ':'🔁 ')+r.w)));
   const b=el('button','b1','العب مرة أخرى');b.onclick=start;c.append(b);A.append(c);beep(true);
-  try{await api('api=sps&s='+encodeURIComponent(CODE)+'&d='+encodeURIComponent(JSON.stringify(G.res)));}catch(e){}
+  try{await api('api=sps&s='+encodeURIComponent(CODE)+'&u='+UNIT+'&d='+encodeURIComponent(JSON.stringify(G.res)));}catch(e){}
 }
 init();
 </script></body></html>
