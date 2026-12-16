@@ -32,8 +32,8 @@ let D=null,G=null,AU=null;
 async function api(q){const r=await fetch(EXEC+'?'+q);return r.json();}
 function say(w){
   try{speechSynthesis.cancel();if(AU)AU.pause();}catch(e){}
-  const a=D&&D.a&&D.a[w.toLowerCase()];
-  if(a){try{AU=new Audio(a);AU.play().catch(()=>tts(w));return;}catch(e){}}
+  const f='audio/'+w.toLowerCase().replace(/ /g,'_')+'.mp3';
+  try{AU=new Audio(f);AU.onerror=()=>{const a=D&&D.a&&D.a[w.toLowerCase()];if(a){try{AU=new Audio(a);AU.play().catch(()=>tts(w));}catch(e){tts(w);}}else tts(w);};AU.play().catch(()=>{});return;}catch(e){}
   tts(w);
 }
 function tts(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u);}catch(e){}}
