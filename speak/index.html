@@ -27,6 +27,18 @@ const EXEC='https://script.google.com/macros/s/AKfycbzsTKwDljk0yxB9c6nk8ezzdghoi
 const CODE=(new URLSearchParams(location.search).get('s')||'').replace(/[^a-zA-Z0-9]/g,'');
 const UNIT=(new URLSearchParams(location.search).get('u')||'').replace(/[^0-9]/g,'');
 const AR={"snake": "ثعبان", "plastic bag": "كيس بلاستيك", "flower": "زهرة", "mountain": "جبل", "daffodil": "نرجس", "hills": "تلال", "stars": "نجوم", "campfire": "نار المخيم", "spring": "الربيع", "summer": "الصيف", "fall": "الخريف", "winter": "الشتاء", "elephant": "فيل", "mouse": "فأر", "cat": "قطة", "cake": "كعكة", "cap": "قبعة", "goat": "ماعز", "girl": "بنت", "gorilla": "غوريلا", "friend": "صديق", "doctor": "طبيب", "teacher": "معلم", "student": "طالب", "morning": "الصباح", "evening": "المساء", "afternoon": "بعد الظهر", "night": "الليل", "cycling": "ركوب الدراجة", "talking": "يتحدث", "walking": "يمشي", "jumping": "يقفز", "sweet": "حلو", "sour": "حامض", "hot": "حار", "salty": "مالح", "cold": "بارد", "tasty": "لذيذ", "hat": "قبعة", "dress": "فستان", "duck": "بطة", "face": "وجه", "nose": "أنف", "bag": "حقيبة", "monkey": "قرد", "bear": "دب", "tiger": "نمر", "lion": "أسد", "zebra": "حمار وحشي", "crocodile": "تمساح", "hippo": "فرس النهر", "chimpanzee": "شمبانزي", "book": "كتاب", "bus": "حافلة", "moon": "قمر", "cup": "كوب", "cube": "مكعب", "bread": "خبز", "left": "يسار", "go": "انطلق", "right": "يمين", "stop": "قف", "wait": "انتظر", "straight": "مباشرة", "red": "أحمر", "yellow": "أصفر", "green": "أخضر", "blue": "أزرق", "turn": "انعطف", "bicycle": "دراجة", "taxi": "سيارة أجرة", "train": "قطار", "airplane": "طائرة", "boat": "قارب", "clock": "ساعة", "glass": "زجاج", "plant": "نبتة", "flag": "علم", "black": "أسود", "bed": "سرير", "bike": "دراجة", "lunch": "غداء", "pilot": "طيار", "baker": "خباز", "scientist": "عالِم", "writer": "كاتب", "presenter": "مقدم", "played": "لعب", "cooked": "طبخ", "tent": "خيمة", "sand": "رمل", "hand": "يد", "phone": "هاتف", "photo": "صورة", "frog": "ضفدع", "lake": "بحيرة", "cave": "كهف", "hill": "تلّ", "desert": "صحراء", "island": "جزيرة", "forest": "غابة", "waterfall": "شلال", "field": "حقل", "headache": "صداع", "earache": "ألم الأذن", "toothache": "ألم الأسنان", "cough": "سعال", "fever": "حمّى", "shark": "قرش", "eagle": "نسر", "whale": "حوت", "camel": "جمل", "vet": "طبيب بيطري", "fur": "فراء", "sunny": "مشمس", "snowy": "مثلج", "windy": "عاصف بالرياح", "rainy": "ممطر", "rainbow": "قوس قزح", "storm": "عاصفة", "cloud": "سحابة", "sky": "سماء", "rain": "مطر", "director": "مخرج", "hero": "بطل", "actor": "ممثل", "villain": "شرير", "scene": "مشهد", "helmet": "خوذة", "backpack": "حقيبة ظهر", "compass": "بوصلة", "flashlight": "كشّاف", "boots": "حذاء طويل", "passport": "جواز سفر", "luggage": "أمتعة", "airport": "مطار", "ticket": "تذكرة", "flight": "رحلة جوية", "scarf": "وشاح", "belt": "حزام", "bracelet": "سوار", "sunglasses": "نظارة شمسية", "gloves": "قفازات", "necklace": "عقد", "wool": "صوف", "silk": "حرير", "cotton": "قطن", "leather": "جلد", "volleyball": "الكرة الطائرة", "golf": "الجولف", "swimming": "السباحة", "tennis": "التنس", "match": "مباراة", "stadium": "استاد", "river": "نهر", "volcano": "بركان", "glacier": "نهر جليدي", "coat": "معطف", "shorts": "شورت", "style": "أسلوب / موضة", "chess": "الشطرنج", "drama": "مسرح / دراما", "science": "العلوم", "music": "الموسيقى", "club": "نادٍ", "choir": "جوقة / كورال", "beach": "شاطئ", "bandage": "ضمادة", "thermometer": "مقياس حرارة", "dolphin": "دلفين", "turtle": "سلحفاة", "parrot": "ببغاء", "lightning": "برق", "snowman": "رجل الثلج", "umbrella": "مظلة", "camera": "كاميرا", "popcorn": "فشار", "microphone": "ميكروفون", "binoculars": "منظار", "lantern": "فانوس", "suitcase": "حقيبة سفر", "helicopter": "مروحية", "ship": "سفينة", "sweater": "كنزة", "shirt": "قميص", "socks": "جوارب", "whistle": "صافرة", "flood": "فيضان", "wave": "موجة", "tie": "ربطة عنق", "watch": "ساعة يد", "guitar": "غيتار", "olympics": "الألعاب الأولمبية", "anecdote": "طرفة", "designer": "مصمم", "comfortable": "مريح", "fashionable": "عصري", "seasonal": "موسمي", "trend": "موضة رائجة", "hospital": "مستشفى", "nurse": "ممرض", "skiing": "التزلج على الثلج", "spectator": "متفرج", "stomachache": "ألم المعدة", "sore throat": "التهاب الحلق", "shelter": "مأوى", "sand dune": "كثيب رملي", "rainforest": "غابة مطيرة", "life jacket": "سترة نجاة", "kangaroo": "كنغر", "ice hockey": "هوكي الجليد", "hurricane": "إعصار", "feathers": "ريش", "danger": "خطر", "countryside": "الريف", "cage": "قفص", "athlete": "رياضي", "win": "يفوز"};
+
+const PH=(new URLSearchParams(location.search).get('ph')||'').replace(/[^0-9-]/g,'');
+const PHW={s:['sun','☀️'],a:['apple','🍎'],t:['tiger','🐯'],p:['pen','🖊️'],i:['insect','🐛'],n:['nose','👃'],m:['moon','🌙'],d:['dog','🐶'],g:['goat','🐐'],o:['octopus','🐙'],c:['cat','🐱'],k:['kite','🪁'],e:['egg','🥚'],u:['umbrella','☂️'],r:['rabbit','🐰'],h:['hat','🎩'],b:['ball','⚽'],f:['fish','🐟'],l:['lion','🦁'],j:['juice','🧃'],v:['van','🚐'],w:['watch','⌚'],x:['box','📦'],y:['yellow','💛'],z:['zebra','🦓']};
+const PHX={cat:'🐱',hat:'🎩',bat:'🦇',rat:'🐀',man:'👨',pan:'🍳',can:'🥫',van:'🚐',bag:'👜',map:'🗺️',cap:'🧢',jam:'🍓',ham:'🥓',tap:'🚰',nap:'😴',sad:'😢',bed:'🛏️',pen:'🖊️',hen:'🐔',net:'🥅',pig:'🐷',pin:'📌',kid:'🧒',dog:'🐶',pot:'🍲',fox:'🦊',mop:'🧹',bus:'🚌',cup:'☕',sun:'☀️',bug:'🐛',ship:'🚢',shop:'🏪',fish:'🐟',shell:'🐚',chair:'🪑',cheese:'🧀',chick:'🐥',chips:'🍟',thumb:'👍',three:'3️⃣',bath:'🛁',teeth:'🦷',duck:'🦆',sock:'🧦',clock:'🕐',rock:'🪨',flag:'🚩',clap:'👏',blue:'🟦',globe:'🌍',frog:'🐸',crab:'🦀',drum:'🥁',tree:'🌳',star:'⭐',spoon:'🥄',snake:'🐍',swim:'🏊',hand:'✋',tent:'⛺',lamp:'💡',milk:'🥛',cake:'🎂',plane:'✈️',game:'🎮',grape:'🍇',bike:'🚲',kite:'🪁',five:'5️⃣',dice:'🎲',home:'🏠',nose:'👃',bone:'🦴',rose:'🌹',cube:'🧊',rain:'🌧️',train:'🚆',snail:'🐌',bee:'🐝',feet:'🦶',sheep:'🐑',jeep:'🚙',boat:'⛵',goat:'🐐',coat:'🧥',soap:'🧼',moon:'🌙',book:'📖',boot:'🥾'};
+const PHS={'The cat sat.':'🐱','A dog can run.':'🐶','I see a bus.':'🚌','The sun is hot.':'☀️','The pig is big.':'🐷','A hen is on the bed.':'🐔','Tom has a red cap.':'🧢','The fish is in the dish.':'🐟','The ship is on the sea.':'🚢','I see a green frog.':'🐸','I have a big drum.':'🥁','The crab is on the sand.':'🦀','The boat is on the lake.':'⛵','I like my kite.':'🪁','The bee is on a tree.':'🐝','Look at the moon.':'🌙'};
+const PHL1=[['s','a','t','p','i','n'],['m','d','g','o','c','k'],['e','u','r','h','b','f'],['l','j','v','w','x','y','z'],null];
+const PHCFG={1:{kind:'L',L:PHL1},2:{kind:'W',L:[['cat','hat','bat','rat'],['man','pan','can','van'],['bag','map','cap','jam'],['ham','tap','nap','sad'],null]},3:{kind:'W',L:[['bed','pen','hen','net'],['pig','pin','kid'],['dog','pot','fox','mop'],['bus','cup','sun','bug'],null]},4:{kind:'W',L:[['ship','shop','fish','shell'],['chair','cheese','chick','chips'],['thumb','three','bath','teeth'],['duck','sock','clock','rock'],null]},5:{kind:'W',L:[['flag','clap','blue','globe'],['frog','crab','drum','tree'],['star','spoon','snake','swim'],['hand','tent','lamp','milk'],null]},6:{kind:'W',L:[['cake','plane','game','grape'],['bike','kite','five','dice'],['home','nose','bone','rose'],['cake','bike','home','cube'],null]},7:{kind:'W',L:[['rain','train','snail'],['bee','feet','sheep','jeep'],['boat','goat','coat','soap'],['moon','book','spoon','boot'],null]},8:{kind:'S',L:[['The cat sat.','A dog can run.','I see a bus.','The sun is hot.'],['The pig is big.','A hen is on the bed.','Tom has a red cap.','The fish is in the dish.'],['The ship is on the sea.','I see a green frog.','I have a big drum.','The crab is on the sand.'],['The boat is on the lake.','I like my kite.','The bee is on a tree.','Look at the moon.'],null]}};
+const PHSTAGES=['أصوات الحروف','كلمات a القصيرة','كلمات e i o u القصيرة','الحروف المزدوجة (sh ch th ck)','الحروف المتجاورة','الـ e السحرية','حروف العلة المزدوجة','جمل قصيرة'];
+function phList(st,k){const c=PHCFG[st];if(!c)return[];let l=c.L[k-1];let items;
+  if(c.kind==='L'){const ls=l||Object.keys(PHW);return ls.map(L=>({w:PHW[L][0],e:PHW[L][1],big:L.toUpperCase()+' '+L,ar:'الصوت الأول في الكلمة هو '+L}));}
+  if(!l){const u=[];c.L.filter(Boolean).forEach(a=>a.forEach(x=>{if(u.indexOf(x)<0)u.push(x)}));l=u;}
+  return l.map(x=>({w:x,e:c.kind==='S'?PHS[x]:PHX[x],ar:''}));}
 const $=s=>document.querySelector(s), A=$('#app');
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const rnd=()=>Math.random()-0.5;
@@ -34,21 +46,25 @@ let D=null,G=null,AU=null;
 async function api(q){const r=await fetch(EXEC+'?'+q);return r.json();}
 function say(w){
   try{speechSynthesis.cancel();if(AU)AU.pause();}catch(e){}
-  const f='audio/'+w.toLowerCase().replace(/ /g,'_')+'.mp3';
+  const f='audio/'+w.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/ /g,'_')+'.mp3';
   try{AU=new Audio(f);AU.onerror=()=>{const a=D&&D.a&&D.a[w.toLowerCase()];if(a){try{AU=new Audio(a);AU.play().catch(()=>tts(w));}catch(e){tts(w);}}else tts(w);};AU.play().catch(()=>{});return;}catch(e){}
   tts(w);
 }
 function tts(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u);}catch(e){}}
 function norm(s){return String(s||'').toLowerCase().replace(/[^a-z ]/g,'').replace(/ +/g,' ').trim();}
 function lev(a,b){const m=[];for(let i=0;i<=a.length;i++)m[i]=[i];for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length];}
-function match(w,alts){const t=norm(w),ts=t.replace(/ /g,''),tol=ts.length>=7?2:(ts.length>=4?1:0);
+function match(w,alts){if(w.indexOf(' ')>0&&PH&&PH.charAt(0)==='8'){const tw=norm(w).split(' ');return alts.some(a=>{const aw=norm(a).split(' ');let n=0;tw.forEach(t=>{if(aw.some(p=>p===t||(t.length>=4&&lev(p,t)<=1)))n++;});return n/tw.length>=0.75;});}
+  const t=norm(w),ts=t.replace(/ /g,''),tol=ts.length>=7?2:(ts.length>=4?1:0);
   return alts.some(a=>{const x=norm(a);if(!x)return false;if((' '+x+' ').indexOf(' '+t+' ')>=0)return true;const xs=x.replace(/ /g,'');if(xs.indexOf(ts)>=0)return true;if(lev(xs,ts)<=tol)return true;return x.split(' ').some(p=>p.length>=3&&lev(p,ts)<=tol);});}
 function beep(ok){try{const C=new(window.AudioContext||window.webkitAudioContext)(),t=C.currentTime;(ok?[[660,0],[880,.12]]:[[220,0],[160,.14]]).forEach(p=>{const o=C.createOscillator(),g=C.createGain();o.frequency.value=p[0];o.connect(g);g.connect(C.destination);g.gain.setValueAtTime(.15,t+p[1]);g.gain.exponentialRampToValueAtTime(.001,t+p[1]+.18);o.start(t+p[1]);o.stop(t+p[1]+.2);});}catch(e){}}
 async function init(){
   if(!CODE){A.innerHTML='';A.append(el('div','err','افتح اللعبة من رابط الطالب الخاص بك.'));return;}
   try{
-    D=await api('api=sp&s='+encodeURIComponent(CODE)+'&u='+UNIT);
+    D=await api('api=sp&s='+encodeURIComponent(CODE)+'&u='+(PH?'0':UNIT));
     if(D.error)throw new Error(D.error);
+    if(PH){const p=PH.split('-'),st=+p[0],k=+p[1];if(!PHCFG[st]||!(k>=1&&k<=5))throw new Error('رابط الدرس غير صحيح');
+      D.items=phList(st,k);D.list=D.items.map(x=>[x.w,x.ar]);D.words={};D.items.forEach(x=>{D.words[x.w.toLowerCase()]={e:x.e,img:'',big:x.big};});
+      const t=$('#ttl');if(t)t.textContent='🎤 انطق: المرحلة '+st+' - الدرس '+k;start();return;}
     if(UNIT){const t=$('#ttl');if(t)t.textContent='🎤 العب وانطق: الوحدة '+UNIT;}
     start();
   }catch(e){A.innerHTML='';A.append(el('div','err','تعذّر التحميل: '+(e&&e.message||e)));}
@@ -64,7 +80,9 @@ function step(){
   const w=G.list[G.i][0],ar=AR[w.toLowerCase()]||(String(G.list[G.i][1]||'').toLowerCase()===w.toLowerCase()?'':G.list[G.i][1]),x=(D.words||{})[w.toLowerCase()]||{};
   const c=el('div','card'),pw=el('div','pw');
   if(x.img){const im=new Image();im.src=x.img;im.alt='';im.onerror=()=>{pw.textContent=x.e||'❓'};pw.append(im);}else pw.textContent=x.e||'❓';
-  c.append(pw,el('div','w',w));const sp=el('div','sp',w.toUpperCase().split('').join(' - '));c.append(sp,el('div','ar',ar));
+  const bg=x.big;if(bg){const bl=el('div','w',bg);bl.style.color='#BC4B51';bl.style.fontSize='64px';c.append(pw,bl);}else c.append(pw);
+  const wd=el('div','w',w);if(w.length>14)wd.style.fontSize='26px';c.append(wd);
+  if(w.indexOf(' ')<0&&!PH)c.append(el('div','sp',w.toUpperCase().split('').join(' - ')));c.append(el('div','ar',ar));
   const lb=el('button','b2','🔊 استمع');lb.onclick=()=>say(w);c.append(lb);
   const mic=el('button','b1',G.sr?'🎤 دورك! انطق الكلمة':'✅ نطقتها');mic.id='mic';mic.onclick=G.sr?listen:()=>pass('self');c.append(mic);
   const s=el('div','st',G.sr?'استمع أولًا ثم اضغط وانطق':'انطق الكلمة بصوتك ثم اضغط «نطقتها»');s.id='st';c.append(s);
@@ -96,7 +114,7 @@ async function end(){
   const c=el('div','card');const stz=el('div','','⭐'.repeat(s)+'☆'.repeat(3-s));stz.style.fontSize='42px';c.append(stz,el('h2','','أحسنت! نطقت '+G.ok+' من '+n+' كلمات بشكل صحيح'));
   G.res.forEach(r=>c.append(el('div','row',(r.ok?'✅ ':'🔁 ')+r.w)));
   const b=el('button','b1','العب مرة أخرى');b.onclick=start;c.append(b);A.append(c);beep(true);
-  try{await api('api=sps&s='+encodeURIComponent(CODE)+'&u='+UNIT+'&d='+encodeURIComponent(JSON.stringify(G.res)));}catch(e){}
+  try{await api('api=sps&s='+encodeURIComponent(CODE)+'&u='+UNIT+'&ph='+PH+'&d='+encodeURIComponent(JSON.stringify(G.res)));}catch(e){}
 }
 init();
 </script></body></html>
