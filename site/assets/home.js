@@ -45,12 +45,12 @@
   $("#catw").addEventListener("click",function(){speak(BS[bi][0])});
   $("#catw").style.cursor="pointer";
 
-  var pL=$("#pupL"),pR=$("#pupR"),cat=$("#cat");
+  var cat=$("#cat");cat.style.transformOrigin="50% 90%";
   addEventListener("pointermove",function(e){
     var r=cat.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.42;
     var dx=e.clientX-cx,dy=e.clientY-cy,m=Math.max(1,Math.hypot(dx,dy)),k=Math.min(1,m/200)*5;
     var t="translate("+(dx/m*k).toFixed(2)+"px,"+(dy/m*k).toFixed(2)+"px)";
-    pL.style.transform=t;pR.style.transform=t;
+    cat.style.transform="rotate("+(dx/m*k*.8).toFixed(2)+"deg)";
   },{passive:true});
 
   function counters(){
@@ -88,7 +88,7 @@
   $$(".lt").forEach(function(t,i){gsap.to(t,{y:i%2?-12:12,rotation:"+="+(i%2?6:-6),duration:2.4+i*.3,yoyo:true,repeat:-1,ease:"sine.inOut",delay:2+i*.2,transformOrigin:"50% 50%"})});
   gsap.to("#cl",{x:-80,duration:30,repeat:-1,yoyo:true,ease:"sine.inOut"});
   gsap.to("#palm",{rotation:2.2,transformOrigin:"996px 392px",duration:2.6,yoyo:true,repeat:-1,ease:"sine.inOut"});
-  gsap.to("#tail",{rotation:7,transformOrigin:"146px 196px",duration:1.4,yoyo:true,repeat:-1,ease:"sine.inOut"});
+  gsap.to("#cat",{scaleY:1.03,transformOrigin:"50% 100%",duration:1.6,yoyo:true,repeat:-1,ease:"sine.inOut"});
 
   var st={trigger:".hero",start:"top top",end:"bottom top",scrub:true};
   gsap.to("#sunG",{y:260,scrollTrigger:{trigger:".hero",start:"top top",end:"bottom 30%",scrub:true}});
