@@ -6,13 +6,13 @@
 .hero h1{font-size:clamp(46px,9.5vw,104px);line-height:1.08;margin:16px 0 14px}
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .04em}
 .hero h1 .w i{display:inline-block;font-style:normal}
-.hl{color:var(--berry);position:relative;white-space:nowrap}
-.hl svg{position:absolute;right:0;left:0;bottom:-.12em;width:100%;height:.28em}
+.hl{color:var(--berry);position:relative;white-space:nowrap;display:inline-block}
+.hl svg{position:absolute;right:0;left:0;bottom:.02em;width:100%;height:.22em;z-index:-1}
 .hero .lead{font-size:17px;color:var(--mute);max-width:470px;margin:0 0 24px}
 .scene{position:absolute;left:0;right:0;bottom:0;height:60%;z-index:1}
 .scene svg{width:100%;height:100%;display:block}
 .ltr{font-family:var(--fd)}
-.catw{position:absolute;z-index:2;bottom:4.5%;left:7%;width:clamp(150px,21vw,260px)}
+.catw{position:absolute;z-index:2;bottom:8%;left:7%;width:clamp(150px,21vw,260px)}
 .catw svg{width:100%;height:auto;display:block;overflow:visible}
 .bubble{position:absolute;bottom:92%;left:40%;background:#fff;border:2px solid var(--brown);border-radius:18px 18px 18px 4px;padding:6px 16px;font:400 24px var(--fd);white-space:nowrap;transform-origin:0 100%;direction:ltr}
 .bubble small{display:block;font:500 11px var(--fb);color:var(--mute);direction:rtl;text-align:right;line-height:1.3}
@@ -55,7 +55,7 @@
 .opt svg{width:100%;max-width:92px;height:auto;display:block;margin:0 auto 2px}
 .opt.ok{border-color:#3DDBA0;background:#D9F7EA}
 .opt.no{border-color:var(--berry)}
-.fb{min-height:30px;margin-top:14px;font:400 24px var(--fd);color:#FFE9B8}
+.fb{direction:ltr;min-height:30px;margin-top:14px;font:400 24px var(--fd);color:#FFE9B8}
 .sc2{margin-top:6px;font-size:14px;color:#B7C8C4;display:flex;gap:6px;justify-content:center;align-items:center}
 .sc2 svg{width:20px;height:20px}
 .pst{position:fixed;z-index:80;pointer-events:none;width:18px;height:18px}
