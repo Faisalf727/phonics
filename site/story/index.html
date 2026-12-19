@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خريطة النفود · الفصل الأول: الطبيعة الجميلة</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F6F1E4;--ink:#0E3B2E;--em:#0F6B4F;--em2:#0A4D39;--gold:#C9A24B;--gold2:#E6C77A;--sand:#EBD9B4;--rose:#B5483C;--card:#FFFBF0;--f:'El Messiri',sans-serif;--b:'Cairo',sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--b);background:var(--ivory);color:var(--ink);line-height:1.6;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#F6F1E4ee;backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.top b{font:700 19px var(--f)}
+.chip{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--ink);border-radius:99px;padding:3px 12px;font-weight:800;font-size:14px}
+.pieces{display:flex;gap:4px}.pieces i{width:14px;height:14px;border-radius:4px;border:2px solid var(--ink);background:var(--sand)}.pieces i.on{background:var(--gold)}
+/* cover */
+.cover{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:min(86vh,640px);border-bottom:2px solid var(--ink)}
+.cover .ph{background-size:cover;background-position:50% 30%}
+.cover .l{background-image:url(raml.jpg);background-position:50% 38%}.cover .r{background-image:url(rahhal.jpg);background-position:50% 18%}
+.card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,86%);background:var(--card);border:3px solid var(--ink);border-radius:26px;box-shadow:8px 8px 0 var(--ink);padding:26px 22px;text-align:center}
+.card small{display:block;font-weight:700;color:var(--em);font-size:14px}
+.card h1{font:700 clamp(32px,7vw,48px)/1.15 var(--f);margin:4px 0 8px}
+.card p{font-size:15px;margin-bottom:16px}
+.btn{display:inline-block;background:var(--em);color:#fff;font:700 20px var(--f);padding:10px 30px;border-radius:16px;box-shadow:0 5px 0 var(--em2);transition:transform .15s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--em2)}
+.btn.gold{background:var(--gold);color:var(--ink);box-shadow:0 5px 0 #8f6f26}
+.btn[disabled]{opacity:.45;pointer-events:none}
+/* map piece */
+.mapwrap{max-width:860px;margin:0 auto;padding:30px 16px 6px;text-align:center}
+.mapwrap h2{font:700 30px var(--f)}.mapwrap p{font-size:15px;opacity:.8;margin-bottom:14px}
+.piece{position:relative;margin:0 auto;width:min(360px,100%);aspect-ratio:1;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#E9D7AC;box-shadow:6px 6px 0 var(--ink)}
+.piece svg{width:100%;height:100%;display:block}
+.piece .q{transition:opacity .9s;fill:#E9D7AC;opacity:.96;stroke:#C9A24B;stroke-width:1.5;stroke-dasharray:5 4}.piece .q.on{opacity:0}.piece .qt{transition:opacity .5s;font:700 34px serif;fill:#B58E3C;text-anchor:middle}.piece .qt.on{opacity:0}
+.piece .lb{position:absolute;bottom:8px;inset-inline:0;font:700 14px var(--f);color:var(--ink)}
+/* path */
+.path{position:relative;max-width:860px;margin:0 auto;padding:28px 16px 60px}
+.path:before{content:"";position:absolute;top:30px;bottom:60px;left:50%;border-left:4px dotted var(--gold);transform:translateX(-50%)}
+.st{position:relative;display:flex;margin:0 0 34px;align-items:center}
+.st:nth-child(odd){justify-content:flex-start}.st:nth-child(even){justify-content:flex-end}
+.st .dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--card);border:3px solid var(--ink);display:grid;place-items:center;font:700 20px var(--f);z-index:2}
+.st.done .dot{background:var(--gold)}.st.open .dot{background:var(--em);color:#fff;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #0F6B4F88}100%{box-shadow:0 0 0 16px #0F6B4F00}}
+.sc{width:calc(50% - 38px);background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;text-align:right;transition:transform .2s;display:block}
+.sc:hover{transform:translateY(-3px)}
+.sc .art{height:112px;display:grid;place-items:center;font-size:58px;border-bottom:3px solid var(--ink)}
+.sc .in{padding:10px 14px 14px}.sc small{color:var(--em);font-weight:800;font-size:12px}.sc h3{font:700 20px/1.25 var(--f)}.sc p{font-size:13px;opacity:.8;margin-top:2px}
+.sc .stars{margin-top:6px;font-size:16px;letter-spacing:2px;color:var(--gold)}
+.st.lock .sc{filter:grayscale(1) opacity(.55);pointer-events:none}.st.lock .art:after{content:"🔒";position:absolute;font-size:32px}
+.st.lock .art{position:relative}
+.a1{background:linear-gradient(#9ED0E6,#F6D99A)}.a2{background:linear-gradient(#10264a,#3b2c63)}.a3{background:linear-gradient(#bfe3c1,#8bc08e)}.a4{background:linear-gradient(#f7d58e,#e0a84e)}
+.chest{max-width:520px;margin:0 auto 60px;padding:0 16px;text-align:center}
+.chest .box{background:var(--card);border:3px dashed var(--ink);border-radius:24px;padding:22px}
+.chest h3{font:700 24px var(--f)}.chest p{font-size:14px;opacity:.8}.chest .big{font-size:60px}
+/* overlay */
+.ov{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:var(--ivory)}
+.ov.show{display:flex}
+.ovh{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--card)}
+.ovh h4{font:700 18px var(--f);flex:1}.x{width:38px;height:38px;border:2px solid var(--ink);border-radius:50%;font-size:18px;background:var(--card)}
+.dots{display:flex;gap:6px}.dots i{width:30px;height:7px;border-radius:9px;background:var(--sand)}.dots i.on{background:var(--em)}
+.ovb{flex:1;overflow:auto;position:relative}
+.scene{position:relative;min-height:100%;padding:18px 16px 110px;display:flex;flex-direction:column;align-items:center}
+.sky{position:absolute;inset:0;z-index:0}
+.in{position:relative}
+.wrap{position:relative;z-index:1;width:min(640px,100%)}
+.nar{background:#FFFBF0e6;border:2px solid var(--ink);border-radius:18px;padding:12px 16px;font-size:16px;margin-bottom:14px}
+.bub{display:flex;gap:10px;align-items:flex-start;margin:10px 0;animation:pop .35s both}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.av{flex:none;width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);background-size:cover}
+.av.r{background-image:url(rahhal.jpg);background-position:50% 17%}.av.m{background-image:url(raml.jpg);background-position:50% 36%}
+.tx{background:var(--card);border:2.5px solid var(--ink);border-radius:6px 20px 20px 20px;padding:8px 14px;flex:1;box-shadow:3px 3px 0 var(--ink)}
+.tx .en{font:700 22px var(--f);direction:ltr;text-align:left}.tx .ar{font-size:13px;opacity:.75}
+.say{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--em);color:#fff;font-size:15px;margin-inline-start:6px;vertical-align:middle}
+.foot{position:fixed;bottom:0;inset-inline:0;padding:12px 16px 16px;background:linear-gradient(transparent,var(--ivory) 40%);text-align:center;z-index:60;display:none}
+.ov.show .foot{display:block}
+.q1{font:700 22px var(--f);text-align:center;margin:6px 0 14px}.q1 span{direction:ltr;display:inline-block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);padding:14px 8px;font-size:48px;text-align:center;transition:transform .15s}
+.opt.txt{font:700 22px var(--f);font-size:22px;direction:ltr}
+.opt:active{transform:translateY(3px)}
+.opt.ok{background:#CBEBCB;border-color:var(--em)}.opt.no{background:#F3C9C2;animation:shake .35s}
+.opt.sel{background:var(--gold2)}.opt.gone{visibility:hidden}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.prog{text-align:center;font-weight:700;margin-bottom:6px;font-size:14px}
+.seas{display:grid;gap:10px}.seas .row{display:flex;gap:10px;align-items:center}
+.clue{flex:1;background:var(--card);border:2.5px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:700;direction:ltr;text-align:left}
+.sl{display:flex;gap:6px;flex-wrap:wrap}.sl button{background:var(--sand);border:2.5px solid var(--ink);border-radius:12px;padding:6px 10px;font:700 15px var(--f)}
+.sl button.ok{background:#CBEBCB}.sl button.no{background:#F3C9C2;animation:shake .35s}
+.res{text-align:center;padding:30px 10px}.res .big{font-size:72px}.res h3{font:700 30px var(--f)}.res .st3{font-size:46px;color:var(--gold);letter-spacing:6px;margin:6px 0}
+.pop{animation:pop .5s both}
+@media(max-width:620px){.cover{min-height:560px}.path:before{left:auto;right:30px;transform:none}.st .dot{left:auto;right:30px;transform:translate(50%,-50%)}.st:nth-child(odd),.st:nth-child(even){justify-content:flex-start}.st .sc{width:calc(100% - 58px);margin-inline-end:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><b>خريطة النفود</b><div class="pieces" id="pcs" aria-label="قطع الخريطة"></div><div class="chip">★ <span id="coins">0</span></div></div>
+
+<section class="cover">
+  <div class="ph l"></div><div class="ph r"></div>
+  <div class="card"><small>الفصل الأول · الطبيعة الجميلة</small><h1>خريطة النفود</h1><p>وجد رحّال في حقيبته قطعة من خريطة قديمة، وشمّ رمل أثرًا يقود إلى بقيتها. هل تساعدهما؟</p><a href="#path"><span class="btn">ابدأ الرحلة</span></a></div>
+</section>
+
+<section class="mapwrap">
+  <h2>قطعة الخريطة الأولى</h2><p>كل درس تُنهيه يكشف جزءًا منها.</p>
+  <div class="piece">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <rect width="200" height="200" fill="#E9D7AC"/>
+      <path d="M0 150 Q40 120 80 140 T200 120 V200 H0Z" fill="#D8B87A"/>
+      <path d="M0 175 Q60 150 110 170 T200 160 V200 H0Z" fill="#C9A24B" opacity=".6"/>
+      <path d="M30 100 L55 62 L80 100Z" fill="#9b7a45"/><path d="M62 100 L92 50 L122 100Z" fill="#8a6a38"/>
+      <circle cx="150" cy="48" r="16" fill="#E6C77A"/>
+      <path d="M20 40 C60 30 70 70 110 60 S160 90 180 74" fill="none" stroke="#B5483C" stroke-width="2.4" stroke-dasharray="5 5"/>
+      <g fill="#0F6B4F"><circle cx="158" cy="132" r="9"/><rect x="156" y="132" width="4" height="22" fill="#6a4b2a"/></g>
+      <text x="132" y="186" font-size="12" fill="#3b2414" font-family="serif">✕</text>
+      <rect class="q" id="q0" x="0" y="0" width="100" height="100"/><rect class="q" id="q1" x="100" y="0" width="100" height="100"/>
+      <rect class="q" id="q2" x="0" y="100" width="100" height="100"/><rect class="q" id="q3" x="100" y="100" width="100" height="100"/><text class="qt" id="t0" x="50" y="62">؟</text><text class="qt" id="t1" x="150" y="62">؟</text><text class="qt" id="t2" x="50" y="162">؟</text><text class="qt" id="t3" x="150" y="162">؟</text>
+    </svg>
+    <div class="lb" id="plb">أنهِ الدروس الأربعة لتكتمل القطعة</div>
+  </div>
+</section>
+
+<section class="path" id="path"></section>
+
+<section class="chest"><div class="box"><div class="big" id="chestIcon">🧰</div><h3>صندوق الكلمات الذهبي</h3><p id="chestTx">قطعة واحدة من ثمانٍ. اجمع النجوم، وكلما أنهيت وحدة اقتربت من فتحه.</p></div></section>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true">
+  <div class="ovh"><button class="x" id="cl" aria-label="إغلاق">✕</button><h4 id="ot"></h4><div class="dots" id="od"></div></div>
+  <div class="ovb" id="ob"></div>
+  <div class="foot" id="ft"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- data (from the Grade 2 Unit 1 lesson decks) ---------- */
+var R="r",M="m";
+var L=[
+ {t:"حوار الطبيعة",en:"Nature Talk",ic:"⛰️",cls:"a1",sub:"أصف ما أراه في الطبيعة",
+  nar:"عند كثيب عالٍ فتح رحّال القطعة الأولى من الخريطة. أمامه جبل بعيد، وفي الطريق زهرة، وشيء غريب يلمع على الرمل.",
+  b:[[R,"Look! It's a mountain!","انظر! إنه جبل!"],[R,"It's beautiful.","إنه جميل."],[M,"Meow!","مواء! رمل يشير إلى شيء بجانبه"],[R,"Look! It's a plastic bag!","انظر! إنه كيس بلاستيكي!"],[R,"It's ugly.","إنه قبيح."]],
+  end:"رفع رحّال الكيس ووضعه في كيسه. فالطبيعة الجميلة نحافظ عليها نظيفة.",
+  act:"listen"},
+ {t:"الأنشودة والفصول",en:"Chant and Seasons",ic:"🔥",cls:"a2",sub:"أغني وأتعلم الفصول",
+  nar:"حلّ الليل على الصحراء. أشعل رحّال نار المخيم، وجلس رمل بجانبه ينظر إلى السماء.",
+  b:[[R,"I love the campfire.","أحب نار المخيم."],[R,"The stars are out.","النجوم ظهرت."],[R,"I love the rolling hills.","أحب التلال المتموجة."],[M,"Meow!","مواء! رمل يحب الأنشودة"]],
+  end:"فتح رحّال الخريطة تحت ضوء النار، فظهرت أربع علامات للفصول. هل تعرف أي علامة لأي فصل؟",
+  act:"seasons"},
+ {t:"الأضداد",en:"Opposites",ic:"🐘",cls:"a3",sub:"أستخدم الأضداد",
+  nar:"وصل الاثنان إلى واحة خضراء، وعلى بوابتها حارسان: فيل ضخم وفأر صغير. لن يفتح الحارسان إلا لمن يعرف الأضداد.",
+  b:[[R,"An elephant is big.","الفيل كبير."],[R,"A mouse is small.","الفأر صغير."],[R,"An elephant is strong.","الفيل قوي."],[M,"Shh!","شش! رمل يضع مخلبه على فمه"],[R,"The library is quiet.","المكتبة هادئة."]],
+  end:"ابتسم الحارسان وقالا: أخبرنا بالأضداد وادخل.",
+  act:"opp"},
+ {t:"الحرفان c و g",en:"Letters c and g",ic:"🔤",cls:"a4",sub:"أنطق الحرفين بصوتهما",
+  nar:"في آخر الواحة صندوق صغير عليه قفلٌ بحرفين: c و g. لن ينفتح إلا بصوتهما الصحيح.",
+  b:[[R,"The cat is small.","القطة صغيرة."],[R,"The goat eats grass.","الماعز يأكل العشب."],[R,"I like cake.","أحب الكعكة."],[R,"The gorilla is strong.","الغوريلا قوية."]],
+  end:"قال رمل: ميّزوا بين c في cat و g في goat!",
+  act:"cg"}
+];
+var S={coins:0,done:[],stars:[0,0,0,0],cur:-1};
+/* ---------- helpers ---------- */
+function $(i){return document.getElementById(i)}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var voice=null;
+function pickVoice(){var v=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)});voice=v.filter(function(x){return /Samantha|Google US|Aria|Natural|Daniel/i.test(x.name)})[0]||v[0]||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){if(!("speechSynthesis" in window))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.82;u.pitch=1.1;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
+/* ---------- path + header ---------- */
+function paint(){
+  var p=$("path");p.innerHTML="";
+  L.forEach(function(l,i){
+    var unlocked=i===0||S.done.indexOf(i-1)>-1,done=S.done.indexOf(i)>-1;
+    var st=el("div","st "+(done?"done":unlocked?"open":"lock"));
+    var stars="";for(var k=0;k<3;k++)stars+=k<S.stars[i]?"★":"☆";
+    st.innerHTML='<div class="dot">'+(done?"✓":i+1)+'</div><button class="sc" aria-label="الدرس '+(i+1)+'"><div class="art '+l.cls+'">'+l.ic+'</div><div class="in"><small>الدرس '+(i+1)+' · '+l.en+'</small><h3>'+l.t+'</h3><p>'+l.sub+'</p>'+(done?'<div class="stars">'+stars+'</div>':'')+'</div></button>';
+    st.querySelector(".sc").onclick=function(){openLesson(i)};
+    p.appendChild(st);
+  });
+  $("coins").textContent=S.coins;
+  var pc=$("pcs");pc.innerHTML="";for(var i=0;i<8;i++){var d=el("i",i===0&&S.done.length===4?"on":"");pc.appendChild(d)}
+  for(var q=0;q<4;q++){$("q"+q).classList.toggle("on",S.done.indexOf(q)>-1);$("t"+q).classList.toggle("on",S.done.indexOf(q)>-1)}
+  $("plb").textContent=S.done.length===4?"اكتملت القطعة الأولى!":"أنهِ الدروس الأربعة لتكتمل القطعة ("+S.done.length+"/4)";
+  if(S.done.length===4){$("chestIcon").textContent="🗝️";$("chestTx").textContent="حصلتَ على القطعة الأولى من ثمانٍ. الوحدة الثانية تنتظرك قريبًا.";}
+}
+/* ---------- overlay ---------- */
+var ob=$("ob"),ft=$("ft");
+function dots(n){var d=$("od");d.innerHTML="";for(var i=0;i<3;i++)d.appendChild(el("i",i<=n?"on":""))}
+function openLesson(i){
+  S.cur=i;var l=L[i];$("ov").classList.add("show");document.body.style.overflow="hidden";$("ot").textContent="الدرس "+(i+1)+" · "+l.t;
+  story(i,0);
+}
+function closeOv(){$("ov").classList.remove("show");document.body.style.overflow="";try{speechSynthesis.cancel()}catch(e){}paint()}
+$("cl").onclick=closeOv;
+function sky(cls){var s=el("div","sky "+cls);return s}
+function story(i,n){
+  var l=L[i];dots(0);ob.innerHTML="";ft.innerHTML="";
+  var sc=el("div","scene");sc.appendChild(sky(l.cls));
+  var w=el("div","wrap");w.appendChild(el("div","nar",l.nar));sc.appendChild(w);ob.appendChild(sc);
+  var k=0;
+  function more(){
+    if(k<l.b.length){
+      var b=l.b[k++],d=el("div","bub");
+      d.innerHTML='<div class="av '+b[0]+'"></div><div class="tx"><div class="en">'+b[1]+(b[0]===R?' <button class="say" aria-label="استمع">🔊</button>':'')+'</div><div class="ar">'+b[2]+'</div></div>';
+      var sb=d.querySelector(".say");if(sb)sb.onclick=function(){say(b[1])};
+      w.appendChild(d);if(b[0]===R)say(b[1]);
+      sc.scrollIntoView({block:"end"});d.scrollIntoView({block:"nearest",behavior:"smooth"});
+      ft.innerHTML='<button class="btn">'+(k<l.b.length?"التالي":"تابع")+'</button>';ft.firstChild.onclick=more;
+    }else if(k===l.b.length){k++;w.appendChild(el("div","nar",l.end));
+      ft.innerHTML='<button class="btn gold">هيا بنا إلى التحدي</button>';ft.firstChild.onclick=function(){activity(i)};
+      w.lastChild.scrollIntoView({block:"nearest",behavior:"smooth"})}
+  }
+  ft.innerHTML='<button class="btn">ابدأ القصة</button>';ft.firstChild.onclick=more;
+}
+function activity(i){
+  dots(1);ft.innerHTML="";ob.innerHTML="";var sc=el("div","scene"),w=el("div","wrap");sc.appendChild(sky(L[i].cls));sc.appendChild(w);ob.appendChild(sc);
+  var fn={listen:aListen,seasons:aSeasons,opp:aOpp,cg:aCG}[L[i].act];fn(w,function(mist){finish(i,mist)});
+}
+/* activity 1: listen and choose */
+function aListen(w,done){
+  var items=shuffle([["snake","🐍"],["flower","🌸"],["mountain","⛰️"],["plastic bag","🛍️"]]),n=0,mist=0;
+  var pr=el("div","prog"),q=el("div","q1"),g=el("div","grid");w.appendChild(pr);w.appendChild(q);w.appendChild(g);
+  function round(){
+    if(n>=items.length)return done(mist);
+    var it=items[n];pr.textContent="السؤال "+(n+1)+" من "+items.length;
+    q.innerHTML='<span>Look! It\'s a ___!</span> <button class="say" aria-label="استمع">🔊</button>';
+    function s(){say("Look! It's a "+it[0]+"!")}q.querySelector(".say").onclick=s;s();
+    g.innerHTML="";var hit=false;
+    shuffle(items).forEach(function(o){var b=el("button","opt",o[1]);b.setAttribute("aria-label",o[0]);
+      b.onclick=function(){if(hit)return;if(o[0]===it[0]){hit=true;b.classList.add("ok");say(it[0]);setTimeout(function(){n++;round()},800)}else{mist++;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},400)}};g.appendChild(b)});
+  }round();
+}
+/* activity 2: seasons */
+function aSeasons(w,done){
+  var data=[["Flowers are out","spring","الربيع"],["Yummy! June, July, August","summer","الصيف"],["Back to school","fall","الخريف"],["Getting cooler","winter","الشتاء"]],left=data.length,mist=0;
+  w.appendChild(el("div","q1","أي فصل يناسب كل علامة؟"));
+  var box=el("div","seas");w.appendChild(box);
+  shuffle(data).forEach(function(d){
+    var r=el("div","row"),c=el("div","clue",d[0]+' <button class="say" aria-label="استمع">🔊</button>'),sl=el("div","sl");
+    c.querySelector(".say").onclick=function(){say(d[0])};
+    shuffle(data).forEach(function(o){var b=el("button","",o[1]);
+      b.onclick=function(){if(r.dataset.d)return;if(o[1]===d[1]){r.dataset.d=1;b.classList.add("ok");say(o[1]);sl.querySelectorAll("button").forEach(function(x){if(x!==b)x.style.visibility="hidden"});if(--left===0)setTimeout(function(){done(mist)},700)}else{mist++;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},400)}};sl.appendChild(b)});
+    r.appendChild(c);r.appendChild(sl);box.appendChild(r);
+  });
+}
+/* activity 3: opposites */
+function aOpp(w,done){
+  var pairs=shuffle([["big","small"],["long","short"],["quiet","noisy"],["weak","strong"],["beautiful","ugly"]]).slice(0,4),mist=0,left=4,sel=null;
+  w.appendChild(el("div","q1","صِل كل كلمة بعكسها"));
+  var g=el("div","grid");w.appendChild(g);var cards=[];
+  shuffle(pairs.reduce(function(a,p){return a.concat([[p[0],p[1]],[p[1],p[0]]])},[])).forEach(function(c){
+    var b=el("button","opt txt",c[0]);b.onclick=function(){
+      say(c[0]);if(b.classList.contains("gone"))return;
+      if(!sel){sel=[b,c];b.classList.add("sel");return}
+      if(sel[0]===b){b.classList.remove("sel");sel=null;return}
+      if(sel[1][1]===c[0]){var a=sel[0];a.classList.add("ok");b.classList.add("ok");setTimeout(function(){a.classList.add("gone");b.classList.add("gone")},600);sel=null;if(--left===0)setTimeout(function(){done(mist)},900)}
+      else{mist++;var a2=sel[0];a2.classList.remove("sel");a2.classList.add("no");b.classList.add("no");setTimeout(function(){a2.classList.remove("no");b.classList.remove("no")},400);sel=null}
+    };g.appendChild(b)});
+}
+/* activity 4: c or g */
+function aCG(w,done){
+  var items=shuffle([["cat","c"],["cake","c"],["cap","c"],["goat","g"],["girl","g"],["gorilla","g"]]),n=0,mist=0;
+  var pr=el("div","prog"),q=el("div","q1"),g=el("div","grid");w.appendChild(pr);w.appendChild(q);w.appendChild(g);
+  function round(){
+    if(n>=items.length)return done(mist);var it=items[n];pr.textContent="الكلمة "+(n+1)+" من "+items.length;
+    q.innerHTML='ما الحرف الأول؟ <button class="say" aria-label="استمع">🔊</button>';
+    function s(){say(it[0])}q.querySelector(".say").onclick=s;s();g.innerHTML="";var hit=false;
+    ["c","g"].forEach(function(ch){var b=el("button","opt txt",ch);b.style.fontSize="54px";
+      b.onclick=function(){if(hit)return;if(ch===it[1]){hit=true;b.classList.add("ok");q.innerHTML='<span>'+it[0]+'</span>';setTimeout(function(){n++;round()},900)}else{mist++;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},400)}};g.appendChild(b)});
+  }round();
+}
+/* result */
+function finish(i,mist){
+  var st=mist===0?3:mist<=2?2:1;
+  if(S.done.indexOf(i)<0){S.done.push(i);S.coins+=st;S.stars[i]=st}else{if(st>S.stars[i]){S.coins+=st-S.stars[i];S.stars[i]=st}}
+  dots(2);ob.innerHTML="";var sc=el("div","scene"),w=el("div","wrap");sc.appendChild(sky(L[i].cls));sc.appendChild(w);ob.appendChild(sc);
+  var last=S.done.length===4;
+  var s="";for(var k=0;k<3;k++)s+=k<st?"★":"☆";
+  w.innerHTML='<div class="res pop"><div class="big">'+(last?"🗺️":"🪙")+'</div><h3>'+(last?"اكتملت القطعة الأولى!":"أحسنت يا بطل!")+'</h3><div class="st3">'+s+'</div><p>'+(last?"ظهرت الخريطة كاملة، وعثر رحّال على علامة الكنز الأولى.":"ربحتَ "+st+" من العملات الذهبية، وانفتح الدرس التالي.")+'</p></div>';
+  ft.innerHTML='<button class="btn gold">'+(last?"أرني الخريطة":"عودة إلى الرحلة")+'</button>';ft.firstChild.onclick=function(){closeOv();if(last)document.querySelector(".mapwrap").scrollIntoView({behavior:"smooth"})};
+  $("coins").textContent=S.coins;
+}
+paint();
+})();
+</script>
+</body>
+</html>
