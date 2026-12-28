@@ -7,7 +7,7 @@ function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++)m[i]=[i];for(j=1;j<=b.len
 /* كلمة واحدة: الصرامة أعلى للكلمات القصيرة لأن الفرق بين pin وpen هو المطلوب قياسه */
 function word(target,alts){var t=norm(target),tol=t.length>=7?1:0,ok=false;
  var hom=(HOM[t]||[]).concat([]);
- (alts||[]).forEach(function(a){var x=norm(a);if(!x)return;var toks=x.split(' ');
+ (alts||[]).slice(0,2).forEach(function(a){var x=norm(a);if(!x)return;var toks=x.split(' ');
   if(toks.indexOf(t)>=0)ok=true;else if(hom.some(function(h){return toks.indexOf(norm(h))>=0}))ok=true;
   else if(tol&&toks.some(function(k){return lev(k,t)<=tol}))ok=true;});
  return ok}
