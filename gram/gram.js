@@ -9,7 +9,7 @@ var PASS=0.8, NEED=5; // 5 من 6
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
 var P=load();
-function beacon(o){if(!CODE)return;try{var u=EXEC+'?api=grs&s='+encodeURIComponent(CODE);for(var k in o)u+='&'+k+'='+encodeURIComponent(o[k]);(new Image()).src=u}catch(e){}}
+function beacon(o){if(!CODE)return;try{var u=EXEC+'?api=grs&s='+encodeURIComponent(CODE);for(var k in o)u+='&'+k+'='+encodeURIComponent(o[k]);fetch(u).catch(function(){})}catch(e){}}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function hl(s){return s.replace(/\*([^*]+)\*/g,'<b>$1</b>')}
 var RUN=/[A-Za-z*'’][A-Za-z0-9*'’ \.\-\/,!?:=+_\u2014]*[A-Za-z0-9*'’.!?_]|[A-Za-z]/g;
@@ -39,7 +39,7 @@ function home(){
 }
 
 /* ================= قائمة المرحلة ================= */
-function stageMenu(i){
+function stageMenu(i){onHome=false;
   var s=ST[i],r=P[s.id]||{};
   app.innerHTML='<div class="top"><button class="bk" id="b">‹ الرئيسية</button><span class="cn">المرحلة '+(i+1)+'</span></div>'+
   '<div class="rs"><div style="font-size:60px">'+s.ic+'</div><h2 style="font-size:24px;margin:4px 0">'+esc(s.t)+'</h2><p class="msg">'+esc(s.sum)+'</p>'+
@@ -88,7 +88,7 @@ function sceneHTML(c){
   }
   return {html:h,dur:dur};
 }
-function explain(i){
+function explain(i){onHome=false;
   stopPlayer();CI=i;var s=ST[i];SC=s.sc.map(sceneHTML);cur=0;playing=true;
   app.innerHTML='<div class="top"><button class="bk" id="b">‹ المرحلة</button><h1 style="font-size:16px">'+esc(s.t)+'</h1><span class="cn" dir="ltr" id="cnt"></span></div><div class="prog" id="prog"></div>'+
   '<div class="stage" id="stage"></div><div class="cap" id="cap"></div><div class="ctr"><button id="nx">التالي</button><button class="main" id="pp">إيقاف</button><button id="pv">السابق</button></div>';
@@ -145,7 +145,7 @@ function runQuiz(i,items,mode,done){
   }
   render();
 }
-function practice(i){
+function practice(i){onHome=false;
   stopPlayer();var s=ST[i];
   var items=s.pr.map(function(q,n){return mk(q,n)});
   runQuiz(i,items,'p',function(ok,miss){
@@ -159,7 +159,7 @@ function practice(i){
     document.getElementById('pr').onclick=function(){practice(i)};
   });
 }
-function test(i,retry,prev){
+function test(i,retry,prev){onHome=false;
   stopPlayer();var s=ST[i];
   var items=retry?retry:shuffle(s.ts.map(function(q,n){return mk(q,n)}));
   var total=s.ts.length;
@@ -200,5 +200,17 @@ function result(i,ok,total,pct,pass,miss,retry,stn){
   g('r',function(){test(i,miss.map(function(m){return {i:m.i,s:m.s,y:m.y,c:m.c,o:shuffle(m.o)}}),{ok:ok})});
   if(pass){for(var k=0;k<22;k++){(function(k){setTimeout(function(){var c=document.createElement('div');c.className='conf';c.textContent=['🎉','⭐','✨','🎈'][k%4];c.style.left=Math.random()*90+'%';app.appendChild(c);setTimeout(function(){c.remove()},2300)},k*90)})(k)}}
 }
-home();
+var onHome=true;
+var _home=home;home=function(){onHome=true;_home()};
+function sync(){
+  if(!CODE)return;
+  try{fetch(EXEC+'?api=grp&s='+encodeURIComponent(CODE)).then(function(r){return r.json()}).then(function(o){
+    if(!o||o.error)return;var ch=false;
+    ST.forEach(function(s){var p=o[s.id];if(p===undefined)return;var r=P[s.id]||(P[s.id]={});
+      if(p>(r.best||0)){r.best=p;ch=true}
+      if(p>=80&&!r.pass){r.pass=true;r.stars=r.stars||(p>=90?3:2);ch=true}});
+    if(ch){save(P);if(onHome)home()}
+  }).catch(function(){})}catch(e){}
+}
+home();sync();
 })();
