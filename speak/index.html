@@ -18,6 +18,7 @@ button{font-family:inherit;cursor:pointer;border:0;border-radius:16px;padding:12
 .st{min-height:44px;font-size:15px;color:#8a7a68;margin:4px 0}
 .err{background:#fde4e4;color:#a02a2a;border-radius:14px;padding:12px;margin:12px 0}
 .row{direction:ltr;text-align:left;padding:3px 10px}
+.howto{display:flex;align-items:flex-start;gap:8px;background:#FFF3D6;color:#5A3A1A;border:2px solid #F4A259;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:15px;line-height:1.55;font-weight:700;text-align:right}.howto b{color:#A23B41}
 </style></head><body><main>
 <h1 id="ttl">🎤 العب وانطق</h1>
 <div id="app"><div class="card">جارٍ التحميل...</div></div>
@@ -74,8 +75,9 @@ function start(){
   G={list:D.list.slice().sort(rnd).slice(0,10),i:0,ok:0,res:[],att:0,sr:!!SR,lock:false};step();
 }
 function st(m,c){const s=$('#st');if(s){s.textContent=m;s.style.color=c||'#8a7a68';}}
+function howTo(){const d=el('div','howto'),t=el('span');t.append(el('b','','طريقة اللعب: '),G.sr?'استمع إلى الكلمة، ثم اضغط 🎤 وانطقها بصوت واضح. لك ثلاث محاولات.':'استمع إلى الكلمة، وانطقها بصوتك، ثم اضغط «نطقتها».');d.append(el('span','','💡'),t);return d;}
 function step(){
-  A.innerHTML='';G.att=0;G.lock=false;
+  A.innerHTML='';G.att=0;G.lock=false;A.append(howTo());
   const dots=el('div','dots');G.list.forEach((x,n)=>{const d=el('i');d.style.background=n<G.i?(G.res[n]&&G.res[n].ok?'#5B8E7D':'#F4A259'):(n===G.i?'#BC4B51':'#e2d6c4');dots.append(d);});A.append(dots);
   const w=G.list[G.i][0],ar=AR[w.toLowerCase()]||(String(G.list[G.i][1]||'').toLowerCase()===w.toLowerCase()?'':G.list[G.i][1]),x=(D.words||{})[w.toLowerCase()]||{};
   const c=el('div','card'),pw=el('div','pw');
@@ -100,7 +102,7 @@ function listen(){
   r.onend=()=>{if(!got&&G.lock){G.lock=false;st('ما سمعتك، حاول مرة أخرى','#BC4B51');}};
   try{r.start();}catch(e){G.lock=false;noMic((e&&e.name)||'start');}
 }
-function noMic(why){G.sr=false;G.lock=false;const m=$('#mic');if(m){m.textContent='✅ نطقتها';m.onclick=()=>pass('self');}st('الميكروفون غير متاح ('+why+'). انطق الكلمة بصوتك ثم اضغط «نطقتها»','#BC4B51');}
+function noMic(why){G.sr=false;G.lock=false;const hw=$('.howto');if(hw)hw.replaceWith(howTo());const m=$('#mic');if(m){m.textContent='✅ نطقتها';m.onclick=()=>pass('self');}st('الميكروفون غير متاح ('+why+'). انطق الكلمة بصوتك ثم اضغط «نطقتها»','#BC4B51');}
 function pass(m){G.att++;next(true,m);}
 function result(ok,alts){G.att++;const w=G.list[G.i][0];
   if(ok){beep(true);st('🌟 ممتاز! سمعتك تقول: '+(alts[0]||w),'#5B8E7D');next(true,'mic');}
