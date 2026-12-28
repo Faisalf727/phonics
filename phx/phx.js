@@ -18,8 +18,8 @@ function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 var AC;function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=ok?880:220;g.gain.value=.08;o.start();o.stop(AC.currentTime+(ok?.15:.25))}catch(e){}}
 var CUR=null;
 function play(w){return new Promise(function(res){
- w=String(w).toLowerCase();var urls=['audio/'+w+'.mp3','../speak/audio/'+w+'.mp3'],i=0;
- function tts(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.8;var vs=speechSynthesis.getVoices().filter(function(v){return/^en[-_]US/i.test(v.lang)});if(vs[0])u.voice=vs[0];u.onend=res;u.onerror=res;speechSynthesis.speak(u)}catch(e){res()}}
+ var raw=String(w).toLowerCase();w=raw.replace(/[^a-z0-9 ]/g,'').trim().replace(/\s+/g,'_')||raw;var urls=['audio/'+w+'.mp3','../speak/audio/'+w+'.mp3'],i=0;
+ function tts(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(raw);u.lang='en-US';u.rate=.8;var vs=speechSynthesis.getVoices().filter(function(v){return/^en[-_]US/i.test(v.lang)});if(vs[0])u.voice=vs[0];u.onend=res;u.onerror=res;speechSynthesis.speak(u)}catch(e){res()}}
  function next(){if(i>=urls.length){tts();return}try{if(CUR)CUR.pause()}catch(e){}var a=new Audio(urls[i++]);CUR=a;a.onended=res;a.onerror=next;var p=a.play();if(p&&p.catch)p.catch(next)}
  next()})}
 /* ---------- تسجيل وتحكيم ---------- */
