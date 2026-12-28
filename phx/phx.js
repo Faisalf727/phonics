@@ -40,7 +40,7 @@ function askSpeak(box,target,kind,o,done){
  mic.append(b);box.append(mic,st);
  var lbl=el('div','small','اضغط وانطق');lbl.style.textAlign='center';mic.append(lbl);
  var sk;if(o.skip){sk=el('button','bk','تخطّي');sk.style.cssText='display:block;margin:6px auto';sk.onclick=function(){fin(false,true)};box.append(sk)}
- function fin(ok,skipped){b.disabled=true;if(sk)sk.remove();done({ok:ok,tries:tries,heard:heard.join(' | '),self:self,skipped:!!skipped})}
+ function fin(ok,skipped){if(self&&!skipped)window.__SC=(window.__SC||0)+1;b.disabled=true;if(sk)sk.remove();done({ok:ok,tries:tries,heard:heard.join(' | '),self:self,skipped:!!skipped})}
  function noMic(why){self=true;b.textContent='✅';lbl.textContent='اضغط بعد أن تنطق';st.innerHTML='';st.append(el('div','no',why==='denied'?'لم يُسمح للتطبيق بالميكروفون. انطق بصوتك ثم اضغط ✅':'التسجيل غير متاح على هذا الجهاز. انطق بصوتك ثم اضغط ✅'));b.onclick=function(){tries++;beep(true);fin(true)}}
  b.onclick=function(){
   if(busy)return;busy=true;b.classList.add('on');lbl.textContent='أسمعك...';st.textContent='';
@@ -143,7 +143,7 @@ function tSen(S,T,k){
  askSpeak(c,list[k],'sent',{max:1,model:false},function(r){T.sen[k]=r.ok;if(!r.ok)T.miss.push({w:list[k],h:r.heard});tSen(S,T,k+1)});
 }
 function cnt(a){return a.filter(function(v){return v===true}).length}
-function beacon(o){if(!CODE)return;var q=['api=phs','s='+encodeURIComponent(CODE)];for(var k in o)q.push(k+'='+encodeURIComponent(String(o[k]).slice(0,240)));try{fetch(EXEC+'?'+q.join('&'),{mode:'no-cors'}).catch(function(){})}catch(e){}}
+function beacon(o){if(!CODE)return;o.sc=window.__SC||0;window.__SC=0;var q=['api=phs','s='+encodeURIComponent(CODE)];for(var k in o)q.push(k+'='+encodeURIComponent(String(o[k]).slice(0,240)));try{fetch(EXEC+'?'+q.join('&'),{mode:'no-cors'}).catch(function(){})}catch(e){}}
 function result(S,T){
  var x=S.x,a=cnt(T.dec),an=T.dec.length,b=cnt(T.dic),bn=T.dic.length,c=cnt(T.sen),cn=T.sen.length;
  var pa=a/an,pb=b/bn,pc=c/cn,pass=pa>=.8&&pb>=.8&&c>=2;
